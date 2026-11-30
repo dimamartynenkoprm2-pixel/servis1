@@ -1,0 +1,27 @@
+{
+  "project": "ИИ-психолог",
+  "engine": "silero-tts",
+  "model": "v5_6_ru",
+  "sample_rate": 48000,
+  "default_voice": "eugene",
+  "approved": ["eugene", "xenia", "aidar", "kseniya"],
+  "rejected": [
+    "baya",
+    "rhvoice_aleksandr",
+    "rhvoice_mikhail",
+    "rhvoice_yuriy",
+    "rhvoice_evgeniy-rus",
+    "rhvoice_anna",
+    "rhvoice_elena",
+    "rhvoice_margarita",
+    "rhvoice_tatiana",
+    "piper_denis",
+    "piper_dmitri",
+    "piper_irina",
+    "piper_ruslan",
+    "silero_eugene_v4",
+    "silero_xenia_v4",
+    "facebook_mms-tts-rus"
+  ],
+  "notes": "Финальный набор: 4 голоса Silero v5.6 (eugene, xenia, aidar, kseniya), все доступны и выбираемы, eugene — по умолчанию. baya отклонён. Piper и RHVoice отклонены, v4 — только как историческое сравнение. Старая страница: https://sb-5e4w6n71n91l.vercel.run/"
+}

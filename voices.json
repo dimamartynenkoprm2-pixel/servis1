@@ -1,0 +1,13 @@
+{
+  "engine": "silero-tts",
+  "model": "v5_6_ru",
+  "model_url": "https://models.silero.ai/models/tts/ru/v5_6_ru.pt",
+  "sample_rate": 48000,
+  "default_voice": "eugene",
+  "voices": [
+    { "id": "eugene", "speaker": "eugene", "gender": "male", "label": "Евгений" },
+    { "id": "xenia", "speaker": "xenia", "gender": "female", "label": "Ксения" },
+    { "id": "aidar", "speaker": "aidar", "gender": "male", "label": "Айдар" },
+    { "id": "kseniya", "speaker": "kseniya", "gender": "female", "label": "Ксения (спокойная)" }
+  ]
+}
