@@ -1,0 +1,41 @@
+name: deploy-site
+on:
+  push:
+    branches:
+      - mini-code/site-deploy
+    paths:
+      - 'site-src/build/**'
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Build site
+        run: |
+          rm -rf _site
+          mkdir -p _site/build
+          cp site-src/build/*.py _site/build/
+          python3 _site/build/perm_build.py
+          python3 _site/build/perm_pages.py
+          python3 _site/build/perm_pages2.py
+      - uses: actions/configure-pages@v5
+        with:
+          enablement: true
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
