@@ -4,7 +4,7 @@ on:
     branches:
       - mini-code/site-deploy
     paths:
-      - 'site-src/build/**'
+      - 'site-src/build/scripts.b64.6'
 permissions:
   contents: read
   pages: write
@@ -25,9 +25,11 @@ jobs:
           python-version: '3.11'
       - name: Build site
         run: |
+          cat site-src/build/scripts.b64.1 site-src/build/scripts.b64.2 site-src/build/scripts.b64.3 site-src/build/scripts.b64.4 site-src/build/scripts.b64.5 site-src/build/scripts.b64.6 > /tmp/site-scripts.b64
+          base64 -d /tmp/site-scripts.b64 > /tmp/site-scripts.tgz
           rm -rf _site
           mkdir -p _site/build
-          cp site-src/build/*.py _site/build/
+          tar xzf /tmp/site-scripts.tgz -C _site/build
           python3 _site/build/perm_build.py
           python3 _site/build/perm_pages.py
           python3 _site/build/perm_pages2.py
