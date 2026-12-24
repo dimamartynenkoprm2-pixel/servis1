@@ -5,6 +5,7 @@ on:
       - mini-code/site-deploy
     paths:
       - 'site-src/build/scripts.b64.6'
+      - 'site-src/trigger.txt'
 permissions:
   contents: read
   pages: write
